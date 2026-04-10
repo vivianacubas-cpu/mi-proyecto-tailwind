@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sabor & Fuego - Restaurante</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FAF7F2;
+      --dark: #1A1208;
+      --amber: #C8621A;
+      --amber-light: #E8853A;
+      --gold: #D4A843;
+      --text-muted: #6B5B45;
+      --card-bg: #FFFFFF;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(250,247,242,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200,98,26,0.1);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      color: var(--amber);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--dark); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      color: var(--text-muted); letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-btn {
+      background: var(--amber); color: white; border: none;
+      padding: 0.6rem 1.5rem; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      font-weight: 500; cursor: pointer; transition: background 0.2s;
+    }
+    .nav-btn:hover { background: var(--amber-light); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 6rem 4rem 4rem;
+      gap: 3rem;
+    }
+    .hero-text { max-width: 560px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,98,26,0.1);
+      color: var(--amber);
+      padding: 0.4rem 1rem; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--dark); margin-bottom: 1.2rem;
+    }
+    .hero h1 em { color: var(--amber); font-style: normal; }
+    .hero p {
+      font-size: 1.05rem; color: var(--text-muted);
+      line-height: 1.7; margin-bottom: 2.5rem; max-width: 440px;
+    }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; }
+    .btn-primary {
+      background: var(--amber); color: white; border: none;
+      padding: 0.9rem 2.2rem; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem;
+      font-weight: 500; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--amber-light); }
+    .btn-outline {
+      background: transparent; color: var(--dark);
+      border: 1.5px solid rgba(26,18,8,0.2);
+      padding: 0.9rem 2.2rem; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem;
+      font-weight: 500; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      padding-top: 2rem; border-top: 1px solid rgba(26,18,8,0.1);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--dark);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* HERO IMAGE SIDE */
+    .hero-visual {
+      position: relative; display: flex;
+      justify-content: center; align-items: center;
+    }
+    .hero-plate {
+      width: 380px; height: 380px; border-radius: 50%;
+      background: linear-gradient(135deg, #E8853A 0%, #C8621A 50%, #A04A10 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem; box-shadow: 0 30px 80px rgba(200,98,26,0.3);
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+    .badge-float {
+      position: absolute; background: white;
+      border-radius: 16px; padding: 0.8rem 1.2rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .badge-float .icon { font-size: 1.4rem; }
+    .badge-float .label { font-size: 0.75rem; color: var(--text-muted); }
+    .badge-float .value { font-weight: 600; font-size: 0.9rem; color: var(--dark); }
+    .bf-top { top: 60px; right: 20px; }
+    .bf-bot { bottom: 80px; left: 0; }
+
+    /* MENÚ */
+    .menu-section {
+      padding: 6rem 4rem; background: var(--dark);
+    }
+    .section-header {
+      text-align: center; margin-bottom: 3.5rem;
+    }
+    .section-tag {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: white; line-height: 1.15;
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .menu-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 2rem;
+      transition: transform 0.25s, border-color 0.25s;
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(200,98,26,0.4);
+    }
+    .dish-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .dish-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700; color: white;
+      margin-bottom: 0.5rem;
+    }
+    .dish-desc { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 1.2rem; }
+    .dish-footer { display: flex; justify-content: space-between; align-items: center; }
+    .dish-price { font-size: 1.2rem; font-weight: 600; color: var(--gold); }
+    .dish-tag {
+      font-size: 0.72rem; background: rgba(200,98,26,0.2);
+      color: var(--amber-light); padding: 0.25rem 0.7rem;
+      border-radius: 50px; font-weight: 500;
+    }
+
+    /* CONTACTO */
+    .contact-section {
+      padding: 6rem 4rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .contact-text .section-tag { color: var(--amber); text-align: left; }
+    .contact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700;
+      color: var(--dark); line-height: 1.2; margin-bottom: 1rem;
+    }
+    .contact-info { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .info-row { display: flex; align-items: center; gap: 0.8rem; color: var(--text-muted); font-size: 0.95rem; }
+    .info-icon { font-size: 1.2rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-form input,
+    .contact-form textarea {
+      padding: 0.9rem 1.2rem;
+      border: 1.5px solid rgba(26,18,8,0.12);
+      border-radius: 12px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; background: white;
+      color: var(--dark); outline: none;
+      transition: border-color 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--amber); }
+    .contact-form textarea { resize: none; height: 120px; }
+    .contact-form button {
+      background: var(--amber); color: white; border: none;
+      padding: 0.9rem; border-radius: 12px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem;
+      font-weight: 500; cursor: pointer; transition: background 0.2s;
+    }
+    .contact-form button:hover { background: var(--amber-light); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.4);
+      text-align: center; padding: 2rem;
+      font-size: 0.85rem;
+    }
+    footer span { color: var(--amber); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
+      .hero-visual { display: none; }
+      .menu-section { padding: 4rem 1.5rem; }
+      .contact-section { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Sabor <span>&</span> Fuego</div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-btn">Reservar mesa</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">🔥 Cocina artesanal · Arequipa</div>
+      <h1>El sabor que <em>mereces</em> cada día</h1>
+      <p>Platos elaborados con ingredientes frescos de la región, recetas tradicionales y el fuego de nuestra pasión por la buena mesa.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Ver menú completo</button>
+        <button class="btn-outline">Nuestro local</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div>
+          <div class="stat-num">80+</div>
+          <div class="stat-label">Platos en carta</div>
+        </div>
+        <div>
+          <div class="stat-num">4.9⭐</div>
+          <div class="stat-label">Valoración media</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-plate">🍲</div>
+      <div class="badge-float bf-top">
+        <div class="icon">👨‍🍳</div>
+        <div>
+          <div class="value">Chef premiado</div>
+          <div class="label">Gastronomía local</div>
+        </div>
+      </div>
+      <div class="badge-float bf-bot">
+        <div class="icon">📍</div>
+        <div>
+          <div class="value">Cono Norte</div>
+          <div class="label">Arequipa, Perú</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENÚ -->
+  <section class="menu-section" id="menu">
+    <div class="section-header">
+      <div class="section-tag">Nuestros platos</div>
+      <h2 class="section-title">Lo mejor de nuestra cocina</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <span class="dish-emoji">🥩</span>
+        <div class="dish-name">Lomo Saltado</div>
+        <div class="dish-desc">Tiernos trozos de res salteados con tomate, cebolla y ají amarillo. Servido con arroz y papas fritas.</div>
+        <div class="dish-footer">
+          <div class="dish-price">S/ 32</div>
+          <div class="dish-tag">Popular</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="dish-emoji">🍲</span>
+        <div class="dish-name">Rocoto Relleno</div>
+        <div class="dish-desc">Especialidad arequipeña. Rocoto relleno con carne molida, pasas y huevo duro, gratinado con queso.</div>
+        <div class="dish-footer">
+          <div class="dish-price">S/ 28</div>
+          <div class="dish-tag">Arequipeño</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="dish-emoji">🦐</span>
+        <div class="dish-name">Ceviche Mixto</div>
+        <div class="dish-desc">Fresco ceviche de pescado, camarones y pota marinados en limón con ají y cebolla morada.</div>
+        <div class="dish-footer">
+          <div class="dish-price">S/ 38</div>
+          <div class="dish-tag">Del mar</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="dish-emoji">🍗</span>
+        <div class="dish-name">Pollo a la Brasa</div>
+        <div class="dish-desc">Pollo marinado con especias secretas, asado a la leña. Acompañado de papas fritas y ensalada.</div>
+        <div class="dish-footer">
+          <div class="dish-price">S/ 35</div>
+          <div class="dish-tag">Para dos</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="dish-emoji">🫘</span>
+        <div class="dish-name">Adobo Arequipeño</div>
+        <div class="dish-desc">Cerdo macerado en chicha de jora con chili colorado y especias. Tradición de los domingos.</div>
+        <div class="dish-footer">
+          <div class="dish-price">S/ 26</div>
+          <div class="dish-tag">Tradicional</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="dish-emoji">🍮</span>
+        <div class="dish-name">Queso Helado</div>
+        <div class="dish-desc">El postre típico arequipeño. Crema dulce con coco rallado y canela, textura suave y refrescante.</div>
+        <div class="dish-footer">
+          <div class="dish-price">S/ 12</div>
+          <div class="dish-tag">Postre</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="contact-section">
+      <div class="contact-text">
+        <div class="section-tag">Contáctanos</div>
+        <h2 class="contact-title">¿Listo para reservar tu mesa?</h2>
+        <p style="color: var(--text-muted); line-height: 1.7;">Escríbenos para reservas, eventos privados o cualquier consulta. Atendemos con gusto.</p>
+        <div class="contact-info">
+          <div class="info-row"><span class="info-icon">📍</span> Cono Norte, Arequipa — Perú</div>
+          <div class="info-row"><span class="info-icon">📞</span> +51 054 123 456</div>
+          <div class="info-row"><span class="info-icon">✉️</span> hola@saboryfuego.pe</div>
+          <div class="info-row"><span class="info-icon">🕐</span> Lunes a Domingo: 12:00 – 22:00</div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="return false;">
+        <input type="text" placeholder="Tu nombre" />
+        <input type="email" placeholder="Correo electrónico" />
+        <input type="tel" placeholder="Teléfono (opcional)" />
+        <textarea placeholder="¿En qué podemos ayudarte?"></textarea>
+        <button type="submit">Enviar mensaje ✉️</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 <span>Sabor & Fuego</span> — Todos los derechos reservados · Hecho con ❤️ en Arequipa</p>
+  </footer>
+
+</body>
+</html>
